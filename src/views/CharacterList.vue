@@ -23,7 +23,12 @@ function handleExportAll() {
     store.downloadAllCharactersFile()
     success('Backup completo baixado')
   }
+  closeExportDialog()
+}
+
+function closeExportDialog() {
   showExportAllDialog.value = false
+  exportFormat.value = 'rpgpedia'
 }
 
 function downloadJSON(data, filename) {
@@ -209,32 +214,34 @@ onMounted(() => {
     </div>
 
     <!-- Export All Dialog -->
-    <dialog v-model="showExportAllDialog" class="dialog" @close="exportFormat = 'rpgpedia'">
-      <div class="dialog-content">
-        <h3>Exportar Todas as Fichas</h3>
-        <p class="text-muted">Escolha o formato de exportação</p>
+    <div v-if="showExportAllDialog" class="dialog-overlay" @click.self="closeExportDialog">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="export-dialog-title">
+        <div class="dialog-content">
+          <h3 id="export-dialog-title">Exportar Todas as Fichas</h3>
+          <p class="text-muted">Escolha o formato de exportação</p>
 
-        <div class="input-group">
-          <label class="input-label">Formato</label>
-          <select v-model="exportFormat" class="input-field">
-            <option value="rpgpedia">RPGpedia (JSON otimizado)</option>
-            <option value="full">Backup Completo (JSON com todos os dados)</option>
-          </select>
-        </div>
+          <div class="input-group">
+            <label class="input-label">Formato</label>
+            <select v-model="exportFormat" class="input-field">
+              <option value="rpgpedia">RPGpedia (JSON otimizado)</option>
+              <option value="full">Backup Completo (JSON com todos os dados)</option>
+            </select>
+          </div>
 
-        <p class="text-muted text-sm mt-sm">
-          <strong>RPGpedia:</strong> Formato otimizado para importação no RPGpedia, contém apenas dados essenciais da ficha.
-        </p>
-        <p class="text-muted text-sm">
-          <strong>Backup Completo:</strong> Inclui todos os metadados, IDs internos e histórico para restauração total.
-        </p>
+          <p class="text-muted text-sm mt-sm">
+            <strong>RPGpedia:</strong> Formato otimizado para importação no RPGpedia, contém apenas dados essenciais da ficha.
+          </p>
+          <p class="text-muted text-sm">
+            <strong>Backup Completo:</strong> Inclui todos os metadados, IDs internos e histórico para restauração total.
+          </p>
 
-        <div class="dialog-actions">
-          <button class="btn btn-secondary" @click="showExportAllDialog = false">Cancelar</button>
-          <button class="btn btn-primary" @click="handleExportAll">Exportar</button>
+          <div class="dialog-actions">
+            <button class="btn btn-secondary" @click="closeExportDialog">Cancelar</button>
+            <button class="btn btn-primary" @click="handleExportAll">Exportar</button>
+          </div>
         </div>
       </div>
-    </dialog>
+    </div>
 
     <!-- Import File Input (hidden) -->
     <input type="file" id="import-file" accept=".json" @change="handleImportFile" class="sr-only" />
