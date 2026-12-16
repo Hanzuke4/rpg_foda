@@ -29,8 +29,6 @@ export function useToast() {
 
   return { show, remove, success, error, warning, info, toasts: computed(() => toasts.value) }
 }
-
-const { toasts } = useToast()
 </script>
 
 <template>
