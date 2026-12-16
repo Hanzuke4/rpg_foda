@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useCharacterStore } from '@/stores/character'
-import { useToast } from '@/components/Toast'
+import { useToast } from '@/composables/useToast'
 import { createEmptyItem } from '@/models/character'
 
 const route = useRoute()

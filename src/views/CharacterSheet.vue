@@ -2,7 +2,7 @@
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useCharacterStore } from '@/stores/character'
-import { useToast } from '@/components/Toast'
+import { useToast } from '@/composables/useToast'
 import {
   ORIGINS, CLASSES, ATTRIBUTES, EXPERTISE_LEVELS,
   RITUAL_TYPES, RITUAL_LEVELS, CREDIT_LIMITS,

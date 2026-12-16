@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useCharacterStore } from '@/stores/character'
-import { useToast } from '@/components/Toast'
+import { useToast } from '@/composables/useToast'
 
 const store = useCharacterStore()
 const { success, error } = useToast()

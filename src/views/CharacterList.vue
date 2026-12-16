@@ -1,6 +1,6 @@
 <script setup>
 import { useCharacterStore } from '@/stores/character'
-import { useToast } from '@/components/Toast'
+import { useToast } from '@/composables/useToast'
 import { onMounted } from 'vue'
 
 const store = useCharacterStore()
