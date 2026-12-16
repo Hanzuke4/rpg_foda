@@ -26,6 +26,10 @@ function createCharacter() {
   const character = store.createCharacter()
   store.updateCharacter(character.id, { name: newCharacterName.value.trim() })
   router.push(`/character/${character.id}`)
+  closeCreateDialog()
+}
+
+function closeCreateDialog() {
   showCreateDialog.value = false
   newCharacterName.value = ''
 }
@@ -177,27 +181,29 @@ function handleFileImport(event) {
     </div>
 
     <!-- Create Character Dialog -->
-    <dialog v-model="showCreateDialog" class="dialog" @close="newCharacterName = ''">
-      <div class="dialog-content">
-        <h3>Nova Ficha de Personagem</h3>
-        <p class="text-muted">Digite o nome do personagem para começar</p>
-        <div class="input-group">
-          <label class="input-label">Nome</label>
-          <input
-            type="text"
-            v-model="newCharacterName"
-            class="input-field"
-            placeholder="Nome do personagem"
-            autofocus
-            @keyup.enter="createCharacter"
-          />
-        </div>
-        <div class="dialog-actions">
-          <button class="btn btn-secondary" @click="showCreateDialog = false">Cancelar</button>
-          <button class="btn btn-primary" @click="createCharacter" :disabled="!newCharacterName.trim()">Criar</button>
+    <div v-if="showCreateDialog" class="dialog-overlay" @click.self="closeCreateDialog">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="create-dialog-title">
+        <div class="dialog-content">
+          <h3 id="create-dialog-title">Nova Ficha de Personagem</h3>
+          <p class="text-muted">Digite o nome do personagem para começar</p>
+          <div class="input-group">
+            <label class="input-label">Nome</label>
+            <input
+              type="text"
+              v-model="newCharacterName"
+              class="input-field"
+              placeholder="Nome do personagem"
+              autofocus
+              @keyup.enter="createCharacter"
+            />
+          </div>
+          <div class="dialog-actions">
+            <button class="btn btn-secondary" @click="closeCreateDialog">Cancelar</button>
+            <button class="btn btn-primary" @click="createCharacter" :disabled="!newCharacterName.trim()">Criar</button>
+          </div>
         </div>
       </div>
-    </dialog>
+    </div>
   </aside>
 </template>
 
